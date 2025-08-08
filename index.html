@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فرم اطلاعات مشتری - Blue Frame | طراحی و توسعه وب‌سایت</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/shabnam-font@v5.0.1/dist/font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        * {
+            font-family: 'Shabnam', Arial, sans-serif;
+        }
+        body {
+            direction: rtl;
+            text-align: right;
+            background: linear-gradient(135deg, #0D1826 0%, #03658C 50%, #069DBF 100%);
+            min-height: 100vh;
+        }
+        .brand-header {
+            background: linear-gradient(135deg, #034159 0%, #03658C 100%);
+            border: 3px solid #069DBF;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            color: white;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(13, 24, 38, 0.3);
+        }
+        .form-container {
+            background: white;
+            border: 4px solid #03658C;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 50px rgba(13, 24, 38, 0.2);
+        }
+        .form-section {
+            background: linear-gradient(135deg, #03658C 0%, #034159 100%);
+            border: 2px solid #069DBF;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            color: white;
+        }
+        .form-section h2 {
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .input-group {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .form-input {
+            background: rgba(255,255,255,0.95);
+            color: #034159;
+            border: 2px solid #069DBF;
+            border-radius: 6px;
+            padding: 0.75rem;
+            width: 100%;
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #03658C;
+            box-shadow: 0 0 0 3px rgba(6, 157, 191, 0.3);
+        }
+        .submit-btn {
+            background: linear-gradient(135deg, #034159 0%, #03658C 100%);
+            color: white;
+            border: 3px solid #069DBF;
+            border-radius: 12px;
+            padding: 1.2rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(3, 65, 89, 0.3);
+        }
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(3, 65, 89, 0.4);
+            background: linear-gradient(135deg, #069DBF 0%, #44E1F2 100%);
+        }
+        .demo-notice {
+            background: #e0f7fa;
+            border: 3px solid #03658C;
+            color: #034159;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: 600;
+        }
+        .brand-footer {
+            background: linear-gradient(135deg, #034159 0%, #03658C 100%);
+            border: 3px solid #069DBF;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-top: 2rem;
+            color: white;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="py-8">
+    <div class="max-w-4xl mx-auto px-4">
+        <div class="brand-header">
+            <h1 class="text-4xl font-bold mb-2">Blue Frame</h1>
+            <p class="text-xl mb-1">طراح و توسعه‌دهنده وب‌سایت</p>
+            <p class="text-lg opacity-90">فرم جامع نیازمندی‌های پروژه وب‌سایت</p>
+            <div class="mt-4 text-sm opacity-80 space-y-1">
+                <div>تلفن تماس: ۰۹۱۹۹۶۰۶۶۴۲</div>
+                <div>ایمیل: Blueframe4@gmail.com</div>
+            </div>
+        </div>
+
+
+        <div class="form-container">
+            <div class="demo-notice">
+                <strong>فرم نمونه</strong> - این یک فرم نمونه برای نمایش است. پس از تکمیل، اطلاعات به ایمیل Blue Frame ارسال خواهد شد.
+            </div>
+
+            <form id="customerForm" action="send-email.php" method="POST" class="space-y-6">
+                <div class="form-section">
+                    <h2 class="text-2xl font-bold mb-4">اطلاعات شخصی</h2>
+                    
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="input-group">
+                            <label class="block font-semibold">نام کامل *</label>
+                            <input type="text" name="fullName" class="form-input" required>
+                        </div>
+                        <div class="input-group">
+                            <label class="block font-semibold">آدرس ایمیل *</label>
+                            <input type="email" name="email" class="form-input" required>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="input-group">
+                            <label class="block font-semibold">شماره تلفن *</label>
+                            <input type="tel" name="phone" class="form-input" required>
+                        </div>
+                        <div class="input-group">
+                            <label class="block font-semibold">شرکت/سازمان</label>
+                            <input type="text" name="company" class="form-input">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="block font-semibold">آدرس</label>
+                        <textarea name="address" rows="3" class="form-input" placeholder="آدرس خیابان، شهر، استان، کد پستی"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2 class="text-2xl font-bold mb-4">نیازمندی‌های حرفه‌ای</h2>
+                    
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="input-group">
+                            <label class="block font-semibold">نوع وب‌سایت *</label>
+                            <select name="websiteType" class="form-input" required>
+                                <option value="">نوع وب‌سایت را انتخاب کنید</option>
+                                <option value="personal">نمونه کار شخصی</option>
+                                <option value="business">وب‌سایت تجاری</option>
+                                <option value="ecommerce">فروشگاه اینترنتی</option>
+                                <option value="blog">وبلاگ/سایت خبری</option>
+                                <option value="nonprofit">سازمان غیرانتفاعی</option>
+                                <option value="other">سایر</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label class="block font-semibold">صنعت/بخش</label>
+                            <input type="text" name="industry" class="form-input" placeholder="مثال: بهداشت، فناوری، آموزش">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="block font-semibold">مخاطبان هدف *</label>
+                        <textarea name="targetAudience" rows="3" class="form-input" placeholder="مخاطبان هدف، علایق و نیازهای آن‌ها را توضیح دهید" required></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="block font-semibold">اهداف و مقاصد اصلی *</label>
+                        <textarea name="goals" rows="4" class="form-input" placeholder="با این وب‌سایت چه هدفی دارید؟ (مثال: افزایش فروش، ایجاد آگاهی از برند، جذب مشتری)" required></textarea>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="input-group">
+                            <label class="block font-semibold">محدوده بودجه تخمینی (تومان)</label>
+                            <select name="budget" class="form-input">
+                                <option value="">محدوده بودجه را انتخاب کنید</option>
+                                <option value="under-10m">کمتر از ۱۰ میلیون تومان</option>
+                                <option value="10m-25m">۱۰ تا ۲۵ میلیون تومان</option>
+                                <option value="25m-50m">۲۵ تا ۵۰ میلیون تومان</option>
+                                <option value="50m-100m">۵۰ تا ۱۰۰ میلیون تومان</option>
+                                <option value="100m-200m">۱۰۰ تا ۲۰۰ میلیون تومان</option>
+                                <option value="200m-500m">۲۰۰ تا ۵۰۰ میلیون تومان</option>
+                                <option value="over-500m">بیش از ۵۰۰ میلیون تومان</option>
+                                <option value="flexible">بودجه انعطاف‌پذیر</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label class="block font-semibold">زمان‌بندی مطلوب</label>
+                            <select name="timeline" class="form-input">
+                                <option value="">زمان‌بندی را انتخاب کنید</option>
+                                <option value="asap">در اسرع وقت (فوری)</option>
+                                <option value="1-month">ظرف ۱ ماه</option>
+                                <option value="2-3-months">۲ تا ۳ ماه</option>
+                                <option value="3-6-months">۳ تا ۶ ماه</option>
+                                <option value="flexible">زمان‌بندی انعطاف‌پذیر</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2 class="text-2xl font-bold mb-4">مشخصات فنی و طراحی</h2>
+                    
+                    <div class="input-group">
+                        <label class="block font-semibold">ویژگی‌ها و عملکردهای مورد نیاز</label>
+                        <div class="grid md:grid-cols-2 gap-2 mt-2">
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="features[]" value="contact-form" class="rounded">
+                                <span>فرم تماس</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="features[]" value="online-store" class="rounded">
+                                <span>فروشگاه آنلاین</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="features[]" value="blog" class="rounded">
+                                <span>بخش وبلاگ/اخبار</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="features[]" value="gallery" class="rounded">
+                                <span>گالری تصاویر</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="features[]" value="booking" class="rounded">
+                                <span>رزرو وقت ملاقات</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="features[]" value="social-media" class="rounded">
+                                <span>یکپارچگی شبکه‌های اجتماعی</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="features[]" value="analytics" class="rounded">
+                                <span>آنالیز و ردیابی</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="features[]" value="multilingual" class="rounded">
+                                <span>پشتیبانی چند زبانه</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="features[]" value="user-registration" class="rounded">
+                                <span>ثبت‌نام و ورود کاربران</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="features[]" value="live-chat" class="rounded">
+                                <span>چت آنلاین</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="features[]" value="newsletter" class="rounded">
+                                <span>خبرنامه</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="features[]" value="search-function" class="rounded">
+                                <span>قابلیت جستجو</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="features[]" value="video-streaming" class="rounded">
+                                <span>پخش ویدیو</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="features[]" value="file-download" class="rounded">
+                                <span>دانلود فایل</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="features[]" value="forum" class="rounded">
+                                <span>انجمن/فروم</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="features[]" value="rating-review" class="rounded">
+                                <span>امتیازدهی و نظرات</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="features[]" value="calendar" class="rounded">
+                                <span>تقویم رویدادها</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="features[]" value="map-integration" class="rounded">
+                                <span>نقشه و مسیریابی</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="features[]" value="mobile-app" class="rounded">
+                                <span>اپلیکیشن موبایل</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="features[]" value="api-integration" class="rounded">
+                                <span>یکپارچگی API</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="input-group">
+                            <label class="block font-semibold">سبک طراحی مطلوب</label>
+                            <select name="designStyle" class="form-input">
+                                <option value="">سبک طراحی را انتخاب کنید</option>
+                                <option value="modern-minimalist">مدرن و مینیمال</option>
+                                <option value="classic-elegant">کلاسیک و شیک</option>
+                                <option value="bold-creative">جسورانه و خلاقانه</option>
+                                <option value="corporate-professional">شرکتی و حرفه‌ای</option>
+                                <option value="playful-colorful">بازیگوشانه و رنگارنگ</option>
+                                <option value="dark-theme">تم تیره</option>
+                                <option value="gradient-modern">گرادیان مدرن</option>
+                                <option value="flat-design">طراحی فلت</option>
+                                <option value="material-design">متریال دیزاین</option>
+                                <option value="vintage-retro">وینتیج و رترو</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label class="block font-semibold">ترجیحات رنگی</label>
+                            <input type="text" name="colors" class="form-input" placeholder="مثال: آبی و سفید، رنگ‌های گرم زمینی">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="block font-semibold">نیازمندی‌های فنی پیشرفته</label>
+                        <div class="grid md:grid-cols-2 gap-2 mt-2">
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="advanced-tech[]" value="pwa" class="rounded">
+                                <span>Progressive Web App (PWA)</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="advanced-tech[]" value="spa" class="rounded">
+                                <span>Single Page Application</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="advanced-tech[]" value="microservices" class="rounded">
+                                <span>معماری میکروسرویس</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="advanced-tech[]" value="headless-cms" class="rounded">
+                                <span>Headless CMS</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="advanced-tech[]" value="ai-integration" class="rounded">
+                                <span>یکپارچگی هوش مصنوعی</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="advanced-tech[]" value="blockchain" class="rounded">
+                                <span>بلاک‌چین</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="advanced-tech[]" value="real-time" class="rounded">
+                                <span>به‌روزرسانی لحظه‌ای</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="advanced-tech[]" value="cloud-native" class="rounded">
+                                <span>Cloud Native</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="block font-semibold">وب‌سایت‌های الهام‌بخش</label>
+                        <textarea name="inspiration" rows="3" class="form-input" placeholder="وب‌سایت‌هایی که دوست دارید را فهرست کنید و توضیح دهید چه چیزی از آن‌ها خوشتان می‌آید"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2 class="text-2xl font-bold mb-4">مدیریت و نگهداری</h2>
+                    
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="input-group">
+                            <label class="block font-semibold">ترجیح سیستم مدیریت محتوا</label>
+                            <select name="cms" class="form-input">
+                                <option value="">ترجیح CMS را انتخاب کنید</option>
+                                <option value="wordpress">وردپرس</option>
+                                <option value="custom-cms">CMS سفارشی</option>
+                                <option value="static">سایت استاتیک (بدون CMS)</option>
+                                <option value="shopify">شاپیفای (تجارت الکترونیک)</option>
+                                <option value="drupal">دروپال</option>
+                                <option value="joomla">جوملا</option>
+                                <option value="no-preference">بدون ترجیح خاص</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label class="block font-semibold">ترجیح هاستینگ</label>
+                            <select name="hosting" class="form-input">
+                                <option value="">ترجیح هاستینگ را انتخاب کنید</option>
+                                <option value="managed">هاستینگ مدیریت شده (ما مدیریت می‌کنیم)</option>
+                                <option value="existing">استفاده از هاستینگ موجود</option>
+                                <option value="recommend">نیاز به پیشنهاد</option>
+                                <option value="cloud">هاستینگ ابری (AWS، گوگل)</option>
+                                <option value="vps">سرور مجازی (VPS)</option>
+                                <option value="dedicated">سرور اختصاصی</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="block font-semibold">نیازمندی‌های نگهداری مداوم</label>
+                        <div class="grid md:grid-cols-2 gap-2 mt-2">
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="maintenance[]" value="content-updates" class="rounded">
+                                <span>به‌روزرسانی منظم محتوا</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="maintenance[]" value="security-updates" class="rounded">
+                                <span>به‌روزرسانی‌های امنیتی</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="maintenance[]" value="backup-management" class="rounded">
+                                <span>مدیریت پشتیبان‌گیری</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="maintenance[]" value="performance-monitoring" class="rounded">
+                                <span>نظارت بر عملکرد</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="maintenance[]" value="seo-optimization" class="rounded">
+                                <span>بهینه‌سازی SEO</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="maintenance[]" value="training" class="rounded">
+                                <span>آموزش کارکنان</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="block font-semibold">سطح پشتیبانی فنی مورد نیاز</label>
+                        <select name="supportLevel" class="form-input">
+                            <option value="">سطح پشتیبانی را انتخاب کنید</option>
+                            <option value="basic">پایه (پشتیبانی ایمیل)</option>
+                            <option value="standard">استاندارد (ایمیل + تلفن)</option>
+                            <option value="premium">پریمیوم (پشتیبانی ۲۴/۷)</option>
+                            <option value="enterprise">سازمانی (پشتیبانی اختصاصی)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2 class="text-2xl font-bold mb-4">جزئیات دامنه و هاستینگ</h2>
+                    
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="input-group">
+                            <label class="block font-semibold">وضعیت دامنه *</label>
+                            <select name="domainStatus" class="form-input" required>
+                                <option value="">وضعیت دامنه را انتخاب کنید</option>
+                                <option value="have-domain">دامنه موجود دارم</option>
+                                <option value="need-domain">نیاز به خرید دامنه دارم</option>
+                                <option value="transfer-domain">نیاز به انتقال دامنه دارم</option>
+                                <option value="subdomain">از ساب‌دامنه استفاده می‌کنم</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label class="block font-semibold">نام دامنه مطلوب یا موجود</label>
+                            <input type="text" name="domainName" class="form-input" placeholder="مثال: mywebsite.com">
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="input-group">
+                            <label class="block font-semibold">ارائه‌دهنده هاستینگ فعلی</label>
+                            <input type="text" name="currentHost" class="form-input" placeholder="مثال: GoDaddy، Hostgator، یا سایر">
+                        </div>
+                        <div class="input-group">
+                            <label class="block font-semibold">نیازمندی‌های فضای ذخیره‌سازی</label>
+                            <select name="storageNeeds" class="form-input">
+                                <option value="">انتخاب کنید</option>
+                                <option value="basic">پایه (۱-۵ گیگابایت)</option>
+                                <option value="medium">متوسط (۵-۲۰ گیگابایت)</option>
+                                <option value="large">زیاد (۲۰-۱۰۰ گیگابایت)</option>
+                                <option value="enterprise">سازمانی (بیش از ۱۰۰ گیگابایت)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="block font-semibold">نیاز به SSL و امنیت</label>
+                        <div class="grid md:grid-cols-2 gap-2 mt-2">
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="security[]" value="ssl-certificate" class="rounded">
+                                <span>گواهی SSL</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="security[]" value="firewall" class="rounded">
+                                <span>فایروال وب</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="security[]" value="malware-protection" class="rounded">
+                                <span>محافظت از بدافزار</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="security[]" value="ddos-protection" class="rounded">
+                                <span>محافظت DDoS</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2 class="text-2xl font-bold mb-4">نیازمندی‌های محتوا و رسانه</h2>
+                    
+                    <div class="input-group">
+                        <label class="block font-semibold">ساختار صفحات مورد نیاز *</label>
+                        <textarea name="pageStructure" rows="4" class="form-input" placeholder="لیست صفحات مورد نیاز: صفحه اصلی، درباره ما، خدمات، تماس با ما، و غیره" required></textarea>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="input-group">
+                            <label class="block font-semibold">تعداد تقریبی صفحات</label>
+                            <select name="pageCount" class="form-input">
+                                <option value="">انتخاب کنید</option>
+                                <option value="1-5">۱ تا ۵ صفحه</option>
+                                <option value="6-15">۶ تا ۱۵ صفحه</option>
+                                <option value="16-30">۱۶ تا ۳۰ صفحه</option>
+                                <option value="31-50">۳۱ تا ۵۰ صفحه</option>
+                                <option value="50+">بیش از ۵۰ صفحه</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label class="block font-semibold">نیاز به تولید محتوا</label>
+                            <select name="contentCreation" class="form-input">
+                                <option value="">انتخاب کنید</option>
+                                <option value="client-provides">مشتری محتوا را ارائه می‌دهد</option>
+                                <option value="need-copywriting">نیاز به نویسندگی دارم</option>
+                                <option value="need-translation">نیاز به ترجمه دارم</option>
+                                <option value="mixed">ترکیبی</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="block font-semibold">نیازمندی‌های تصویری و ویدیویی</label>
+                        <div class="grid md:grid-cols-2 gap-2 mt-2">
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="mediaNeeds[]" value="professional-photography" class="rounded">
+                                <span>عکاسی حرفه‌ای</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="mediaNeeds[]" value="stock-photos" class="rounded">
+                                <span>تصاویر استوک</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="mediaNeeds[]" value="video-production" class="rounded">
+                                <span>تولید ویدیو</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="mediaNeeds[]" value="logo-design" class="rounded">
+                                <span>طراحی لوگو</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="mediaNeeds[]" value="graphic-design" class="rounded">
+                                <span>طراحی گرافیک</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="mediaNeeds[]" value="icon-design" class="rounded">
+                                <span>طراحی آیکون</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2 class="text-2xl font-bold mb-4">یکپارچگی و سرویس‌های شخص ثالث</h2>
+                    
+                    <div class="input-group">
+                        <label class="block font-semibold">سیستم‌های موجود برای یکپارچگی</label>
+                        <textarea name="existingSystems" rows="3" class="form-input" placeholder="CRM، سیستم حسابداری، پایگاه داده مشتریان، و غیره"></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="block font-semibold">سرویس‌های پرداخت مورد نیاز</label>
+                        <div class="grid md:grid-cols-2 gap-2 mt-2">
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="paymentServices[]" value="zarinpal" class="rounded">
+                                <span>زرین‌پال</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="paymentServices[]" value="mellat" class="rounded">
+                                <span>بانک ملت</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="paymentServices[]" value="parsian" class="rounded">
+                                <span>بانک پارسیان</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="paymentServices[]" value="paypal" class="rounded">
+                                <span>PayPal</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="paymentServices[]" value="stripe" class="rounded">
+                                <span>Stripe</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="paymentServices[]" value="cryptocurrency" class="rounded">
+                                <span>ارزهای دیجیتال</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="paymentServices[]" value="installments" class="rounded">
+                                <span>پرداخت اقساطی</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="paymentServices[]" value="none" class="rounded">
+                                <span>نیازی نیست</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="input-group">
+                            <label class="block font-semibold">سرویس ایمیل مارکتینگ</label>
+                            <select name="emailMarketing" class="form-input">
+                                <option value="">انتخاب کنید</option>
+                                <option value="mailchimp">MailChimp</option>
+                                <option value="constant-contact">Constant Contact</option>
+                                <option value="aweber">AWeber</option>
+                                <option value="custom">سیستم سفارشی</option>
+                                <option value="none">نیازی نیست</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label class="block font-semibold">ابزارهای آنالیز</label>
+                            <select name="analyticsTools" class="form-input">
+                                <option value="">انتخاب کنید</option>
+                                <option value="google-analytics">Google Analytics</option>
+                                <option value="adobe-analytics">Adobe Analytics</option>
+                                <option value="custom-analytics">آنالیز سفارشی</option>
+                                <option value="basic-stats">آمار پایه</option>
+                                <option value="none">نیازی نیست</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2 class="text-2xl font-bold mb-4">قانونی و انطباق</h2>
+                    
+                    <div class="input-group">
+                        <label class="block font-semibold">نیازمندی‌های انطباق قانونی</label>
+                        <div class="grid md:grid-cols-2 gap-2 mt-2">
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="compliance[]" value="gdpr" class="rounded">
+                                <span>GDPR (اروپا)</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="compliance[]" value="ccpa" class="rounded">
+                                <span>CCPA (کالیفرنیا)</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="compliance[]" value="ada" class="rounded">
+                                <span>ADA (دسترسی)</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="compliance[]" value="hipaa" class="rounded">
+                                <span>HIPAA (بهداشت)</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="compliance[]" value="local-laws" class="rounded">
+                                <span>قوانین محلی</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="compliance[]" value="none" class="rounded">
+                                <span>نیازی نیست</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="input-group">
+                            <label class="block font-semibold">نیاز به سیاست حریم خصوصی</label>
+                            <select name="privacyPolicy" class="form-input">
+                                <option value="">انتخاب کنید</option>
+                                <option value="need-creation">نیاز به تهیه دارم</option>
+                                <option value="have-existing">موجود دارم</option>
+                                <option value="need-update">نیاز به به‌روزرسانی دارم</option>
+                                <option value="not-needed">نیازی نیست</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label class="block font-semibold">نیاز به شرایط و ضوابط</label>
+                            <select name="termsConditions" class="form-input">
+                                <option value="">انتخاب کنید</option>
+                                <option value="need-creation">نیاز به تهیه دارم</option>
+                                <option value="have-existing">موجود دارم</option>
+                                <option value="need-update">نیاز به به‌روزرسانی دارم</option>
+                                <option value="not-needed">نیازی نیست</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2 class="text-2xl font-bold mb-4">نیازمندی‌های عملکرد و SEO</h2>
+                    
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="input-group">
+                            <label class="block font-semibold">اولویت سرعت بارگذاری</label>
+                            <select name="loadSpeed" class="form-input">
+                                <option value="">انتخاب کنید</option>
+                                <option value="critical">بحرانی (کمتر از ۲ ثانیه)</option>
+                                <option value="high">بالا (کمتر از ۳ ثانیه)</option>
+                                <option value="medium">متوسط (کمتر از ۵ ثانیه)</option>
+                                <option value="standard">استاندارد</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label class="block font-semibold">اهمیت SEO</label>
+                            <select name="seoImportance" class="form-input">
+                                <option value="">انتخاب کنید</option>
+                                <option value="critical">بحرانی</option>
+                                <option value="high">بالا</option>
+                                <option value="medium">متوسط</option>
+                                <option value="low">کم</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="block font-semibold">کلمات کلیدی هدف</label>
+                        <textarea name="targetKeywords" rows="3" class="form-input" placeholder="کلمات کلیدی که می‌خواهید سایت برای آن‌ها رتبه‌بندی شود"></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="block font-semibold">رقبای اصلی</label>
+                        <textarea name="competitors" rows="3" class="form-input" placeholder="وب‌سایت‌های رقیب که می‌خواهید با آن‌ها رقابت کنید"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2 class="text-2xl font-bold mb-4">اطلاعات تکمیلی</h2>
+                    
+                    <div class="input-group">
+                        <label class="block font-semibold">دارایی‌های برند موجود</label>
+                        <div class="grid md:grid-cols-2 gap-2 mt-2">
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="assets[]" value="logo" class="rounded">
+                                <span>لوگو</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="assets[]" value="brand-guidelines" class="rounded">
+                                <span>راهنمای برند</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="assets[]" value="photos" class="rounded">
+                                <span>عکس‌های حرفه‌ای</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="assets[]" value="content" class="rounded">
+                                <span>محتوای نوشتاری</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="assets[]" value="videos" class="rounded">
+                                <span>ویدیوها</span>
+                            </label>
+                            <label class="flex items-center space-x-2 space-x-reverse">
+                                <input type="checkbox" name="assets[]" value="none" class="rounded">
+                                <span>هیچ‌کدام در دسترس نیست</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="block font-semibold">نیازمندی‌ها یا نگرانی‌های خاص</label>
+                        <textarea name="specialRequirements" rows="4" class="form-input" placeholder="هرگونه نیازمندی دسترسی، نیازهای انطباق، نیازمندی‌های یکپارچگی، یا ملاحظات خاص دیگر"></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="block font-semibold">نظرات اضافی</label>
+                        <textarea name="comments" rows="4" class="form-input" placeholder="هرگونه اطلاعات اضافی، سوالات، یا درخواست‌های خاص"></textarea>
+                    </div>
+                </div>
+
+                <div class="text-center py-6">
+                    <button type="submit" class="submit-btn">
+                        ارسال فرم اطلاعات مشتری
+                    </button>
+                    <p class="text-sm text-[#03658C] mt-4 font-semibold">
+                        Blue Frame اطلاعات شما را بررسی کرده و ظرف ۲۴ ساعت برای بحث در مورد پروژه‌تان با شما تماس خواهد گرفت.
+                    </p>
+                </div>
+            </form>
+        </div>
+
+        <div class="brand-footer">
+            <div class="text-center">
+                <h3 class="text-xl font-bold mb-2">Blue Frame</h3>
+                <p class="text-blue-200 mb-2">طراح و توسعه‌دهنده وب‌سایت حرفه‌ای</p>
+                <div class="space-y-1 mb-4">
+                    <p class="text-lg font-semibold">📞 ۰۹۱۹۹۶۰۶۶۴۲</p>
+                    <p class="text-lg font-semibold">📧 Blueframe4@gmail.com</p>
+                </div>
+                <p class="text-sm opacity-90 mt-4">
+                    از اعتماد شما متشکریم. ما متعهد به ارائه بهترین خدمات طراحی و توسعه وب‌سایت هستیم.
+                </p>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="success-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-8 max-w-md mx-4 text-center border-4 border-[#069DBF]">
+            <div class="text-[#069DBF] text-6xl mb-4">✓</div>
+            <h3 class="text-2xl font-bold text-[#034159] mb-4">فرم با موفقیت ارسال شد!</h3>
+            <p class="text-gray-600 mb-4">از ارائه نیازمندی‌های تفصیلی‌تان متشکریم.</p>
+            <p class="text-[#03658C] font-semibold mb-6">Blue Frame ظرف ۲۴ ساعت با شما تماس خواهد گرفت.</p>
+            <div class="text-sm text-gray-500 mb-6 space-y-1">
+                <div>📞 ۰۹۱۹۹۶۰۶۶۴۲</div>
+                <div>📧 Blueframe4@gmail.com</div>
+            </div>
+            <button onclick="document.getElementById('success-modal').classList.add('hidden')" class="bg-[#03658C] hover:bg-[#069DBF] text-white px-6 py-2 rounded-lg font-semibold">
+                بستن
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('customerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const form = this;
+            const formData = new FormData(form);
+            
+            fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            })
+            .then(response => {
+                if (response.ok) {
+                    document.getElementById('success-modal').classList.remove('hidden');
+                    form.reset();
+                } else {
+                    alert('مشکلی در ارسال فرم پیش آمد. لطفاً دوباره تلاش کنید.');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('ارسال فرم با خطا مواجه شد. لطفاً دوباره تلاش کنید.');
+            });
+        });
+
+        const requiredInputs = document.querySelectorAll('input[required], select[required], textarea[required]');
+        requiredInputs.forEach(input => {
+            input.addEventListener('blur', function() {
+                if (!this.value.trim()) {
+                    this.style.borderColor = '#ef4444';
+                    this.style.boxShadow = '0 0 0 3px rgba(239, 68, 68, 0.1)';
+                } else {
+                    this.style.borderColor = '#44E1F2';
+                    this.style.boxShadow = '0 0 0 3px rgba(68, 225, 242, 0.1)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
